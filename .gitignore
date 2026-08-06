@@ -1,0 +1,60 @@
+# 数据集文件（图片、标注）
+*.jpg
+*.jpeg
+*.png
+*.bmp
+*.tif
+*.tiff
+*.gif
+*.webp
+
+# JSON 数据集文件
+*.json
+
+# 模型权重 / checkpoint
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.ckpt
+*.pkl
+checkpoint-*/
+
+# Python 编译缓存
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# 相关论文（PDF）
+相关论文/
+
+# 预训练模型目录
+Pretrain_model/
+
+# 实验代码（Lab 下只跟踪代码，数据/权重依然由上面规则排除）
+# Lab/ 整体不忽略，但保留对其中大文件的过滤
+# (图片、权重等已由上方规则覆盖)
+
+# 环境
+.env
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# fig/ 目录的 PNG 用于 README 渲染，需保留
+!fig/*.png
+!fig/*.pdf
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

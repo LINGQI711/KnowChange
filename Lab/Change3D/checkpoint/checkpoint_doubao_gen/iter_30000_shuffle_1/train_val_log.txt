@@ -1,0 +1,200 @@
+Model Configurations:
+exp_name: /home/data03/pc/qyy/Code/Lab/Change3D/checkpoint/checkpoint_doubao_gen/iter_30000_shuffle_1
+dataset: doubao_gen
+file_root: /home/data03/pc/qyy/Code/Lab/Change3D//datas/doubao_gen
+in_height: 512
+in_width: 512
+num_perception_frame: 3
+num_class: 7
+max_steps: 30000
+batch_size: 8
+num_workers: 2
+lr: 0.0002
+lr_mode: poly
+step_loss: 100
+pretrained: /home/data03/pc/qyy/Code/Lab/Change3D/X3D_L
+save_dir: /home/data03/pc/qyy/Code/Lab/Change3D//checkpoints/checkpoint_doubao_gen
+resume: None
+log_file: train_val_log.txt
+gpu_id: 0
+shuffle: True
+save_step_interval: 5000
+val_step_interval: 2000
+val_epoch_interval: 10
+
+------------------------------------------------------------Model Configurations:
+exp_name: /home/data03/pc/qyy/Code/Lab/Change3D/checkpoint/checkpoint_doubao_gen/iter_30000_shuffle_1
+dataset: doubao_gen
+file_root: /home/data03/pc/qyy/Code/Lab/Change3D//datas/doubao_gen
+in_height: 512
+in_width: 512
+num_perception_frame: 3
+num_class: 7
+max_steps: 30000
+batch_size: 8
+num_workers: 2
+lr: 0.0002
+lr_mode: poly
+step_loss: 100
+pretrained: /home/data03/pc/qyy/Code/Lab/Change3D/X3D_L/X3D_L.pyth
+save_dir: /home/data03/pc/qyy/Code/Lab/Change3D//checkpoints/checkpoint_doubao_gen
+resume: None
+log_file: train_val_log.txt
+gpu_id: 0
+shuffle: True
+save_step_interval: 5000
+val_step_interval: 2000
+val_epoch_interval: 10
+
+------------------------------------------------------------
+epoch	train_loss	train_acc	val_Fscd	val_IoU_mean	val_Sek	val_loss	val_accModel Configurations:
+exp_name: /home/data03/pc/qyy/Code/Lab/Change3D/checkpoint/checkpoint_doubao_gen/iter_30000_shuffle_1
+dataset: doubao_gen
+file_root: /home/data03/pc/qyy/Code/Lab/Change3D//datas/doubao_gen
+in_height: 512
+in_width: 512
+num_perception_frame: 3
+num_class: 7
+max_steps: 30000
+batch_size: 8
+num_workers: 2
+lr: 0.0002
+lr_mode: poly
+step_loss: 100
+pretrained: /home/data03/pc/qyy/Code/Lab/Change3D/X3D_L/X3D_L.pyth
+save_dir: /home/data03/pc/qyy/Code/Lab/Change3D//checkpoints/checkpoint_doubao_gen
+resume: None
+log_file: train_val_log.txt
+gpu_id: 0
+shuffle: True
+save_step_interval: 5000
+val_step_interval: 2000
+val_epoch_interval: 10
+
+------------------------------------------------------------
+epoch	train_loss	train_acc	val_Fscd	val_IoU_mean	val_Sek	val_loss	val_accModel Configurations:
+exp_name: /home/data03/pc/qyy/Code/Lab/Change3D/checkpoint/checkpoint_doubao_gen/iter_30000_shuffle_1
+dataset: doubao_gen
+file_root: /home/data03/pc/qyy/Code/Lab/Change3D//datas/doubao_gen
+in_height: 512
+in_width: 512
+num_perception_frame: 3
+num_class: 7
+max_steps: 30000
+batch_size: 8
+num_workers: 0
+lr: 0.0002
+lr_mode: poly
+step_loss: 100
+pretrained: /home/data03/pc/qyy/Code/Lab/Change3D/X3D_L/X3D_L.pyth
+save_dir: /home/data03/pc/qyy/Code/Lab/Change3D//checkpoints/checkpoint_doubao_gen
+resume: None
+log_file: train_val_log.txt
+gpu_id: 0
+shuffle: True
+save_step_interval: 5000
+val_step_interval: 2000
+val_epoch_interval: 10
+
+------------------------------------------------------------
+epoch	train_loss	train_acc	val_Fscd	val_IoU_mean	val_Sek	val_loss	val_accModel Configurations:
+exp_name: /home/data03/pc/qyy/Code/Lab/Change3D/checkpoint/checkpoint_doubao_gen/iter_30000_shuffle_1
+dataset: doubao_gen
+file_root: /home/data03/pc/qyy/Code/Lab/Change3D//datas/doubao_gen
+in_height: 512
+in_width: 512
+num_perception_frame: 3
+num_class: 7
+max_steps: 30000
+batch_size: 1
+num_workers: 0
+lr: 0.0002
+lr_mode: poly
+step_loss: 100
+pretrained: /home/data03/pc/qyy/Code/Lab/Change3D/X3D_L/X3D_L.pyth
+save_dir: /home/data03/pc/qyy/Code/Lab/Change3D//checkpoints/checkpoint_doubao_gen
+resume: None
+log_file: train_val_log.txt
+gpu_id: 0
+shuffle: True
+save_step_interval: 5000
+val_step_interval: 2000
+val_epoch_interval: 10
+
+------------------------------------------------------------
+epoch	train_loss	train_acc	val_Fscd	val_IoU_mean	val_Sek	val_loss	val_accModel Configurations:
+exp_name: /home/data03/pc/qyy/Code/Lab/Change3D/checkpoint/checkpoint_doubao_gen/iter_30000_shuffle_1
+dataset: doubao_gen
+file_root: /home/data03/pc/qyy/Code/Lab/Change3D//datas/doubao_gen
+in_height: 512
+in_width: 512
+num_perception_frame: 3
+num_class: 7
+max_steps: 30000
+batch_size: 1
+num_workers: 0
+lr: 0.0002
+lr_mode: poly
+step_loss: 100
+pretrained: /home/data03/pc/qyy/Code/Lab/Change3D/X3D_L/X3D_L.pyth
+save_dir: /home/data03/pc/qyy/Code/Lab/Change3D//checkpoints/checkpoint_doubao_gen
+resume: None
+log_file: train_val_log.txt
+gpu_id: 0
+shuffle: True
+save_step_interval: 5000
+val_step_interval: 2000
+val_epoch_interval: 10
+
+------------------------------------------------------------
+epoch	train_loss	train_acc	val_Fscd	val_IoU_mean	val_Sek	val_loss	val_accModel Configurations:
+exp_name: /home/data03/pc/qyy/Code/Lab/Change3D/checkpoint/checkpoint_doubao_gen/iter_30000_shuffle_1
+dataset: doubao_gen
+file_root: /home/data03/pc/qyy/Code/Lab/Change3D//datas/doubao_gen
+in_height: 512
+in_width: 512
+num_perception_frame: 3
+num_class: 7
+max_steps: 30000
+batch_size: 1
+num_workers: 0
+lr: 0.0002
+lr_mode: poly
+step_loss: 100
+pretrained: /home/data03/pc/qyy/Code/Lab/Change3D/X3D_L/X3D_L.pyth
+save_dir: /home/data03/pc/qyy/Code/Lab/Change3D//checkpoint/checkpoint_doubao_gen
+resume: None
+log_file: train_val_log.txt
+gpu_id: 0
+shuffle: True
+save_step_interval: 5000
+val_step_interval: 2000
+val_epoch_interval: 10
+
+------------------------------------------------------------
+epoch	train_loss	train_acc	val_Fscd	val_IoU_mean	val_Sek	val_loss	val_accModel Configurations:
+exp_name: /home/data03/pc/qyy/Code/Lab/Change3D/checkpoint/checkpoint_doubao_gen/iter_30000_shuffle_1
+dataset: doubao_gen
+file_root: /home/data03/pc/qyy/Code/Lab/Change3D//datas/doubao_gen
+in_height: 512
+in_width: 512
+num_perception_frame: 3
+num_class: 7
+max_steps: 30000
+batch_size: 1
+num_workers: 0
+lr: 0.0002
+lr_mode: poly
+step_loss: 100
+pretrained: /home/data03/pc/qyy/Code/Lab/Change3D/X3D_L/X3D_L.pyth
+save_dir: /home/data03/pc/qyy/Code/Lab/Change3D//checkpoint/checkpoint_doubao_gen
+resume: None
+log_file: train_val_log.txt
+gpu_id: 0
+shuffle: True
+save_step_interval: 5000
+val_step_interval: 2000
+val_epoch_interval: 10
+
+------------------------------------------------------------
+epoch	train_loss	train_acc	val_Fscd	val_IoU_mean	val_Sek	val_loss	val_acc

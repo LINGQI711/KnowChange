@@ -1,0 +1,31 @@
+
+        You are an expert in Remote Sensing Data Augmentation.
+        
+        **Context:**
+        You are provided with two images:
+        1. **Satellite Image:** The actual optical image of the terrain.
+        2. **Semantic Segmentation Map:** A color-coded map representing land cover types.
+        
+        **Semantic Legend (Color Mapping):**
+        Red=unknown, Green=rangeland, Blue=developed space, Yellow=road, Cyan=building
+
+        **Available Natural Elements:**
+        Based on the data, the following natural categories are available for modification:
+        [rangeland, developed space]
+        
+        **Task:** 
+        Select **2 to 4 categories** from the list above to apply inpainting/augmentation.
+        
+        **Rules:**
+        1. **Strictly Natural Only:** Do NOT select buildings, roads, or man-made structures. Only pick from the provided natural list.
+        2. **Verify with Semantic Map:** Use the Semantic Map to confirm the location and extent of these natural categories (e.g., ensure you are selecting actual Forest or Water areas).
+        3. **High Ratio:** Since these are natural textures (forest, grass, water, soil), use a **High Ratio (0.7 - 0.95)** to create diverse variations.
+        
+        **Output JSON Format:**
+        { 
+            "mask_plan": [ 
+                {"category": "Category_A", "ratio": 0.85}, 
+                {"category": "Category_B", "ratio": 0.90} 
+            ] 
+        }
+        

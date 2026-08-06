@@ -1,0 +1,229 @@
+# 模型路径配置
+model:
+  base_model_path: "/home/user/datasets/local/HySCDG_Inpainting"
+  controlnet_path: "/home/user/datasets/local/HySCDG_ControlNet"
+  unet_path: "/home/user/KnowChange/checkpoints_01_05/checkpoint-full fine-tuning-step-42000-Controltextnet-third_unet"
+  controltextnet_path: "/home/user/KnowChange/checkpoints_01_05/checkpoint-full fine-tuning-step-42000-Controltextnet-third_controltextnet"
+  device: "cuda"
+  IsControltextnet: true
+data:
+  data_root: "/home/user/datasets/Openearthmap_split"
+  # prompts_csv: "/home/user/datasets/FLAIR_Prompts.csv"
+  prompts_csv: " "
+  image_size: 512  # 图像大小（宽度和高度）
+  pairing_mode: "smart_filename" 
+  style: natural
+  color_rechange: false
+  prompt_replacement_ratio: 0.6
+  use_flair: true
+  use_openearthmap: true
+  use_vaihingen: false
+  use_postdam: false
+  use_gid: false
+  use_skysa: false
+  use_xbd: true
+
+training:
+  training_mode: "full"
+  batch_size: 16
+  num_epochs: 10
+  learning_rate: 1e-5
+  weight_decay: 0.01
+  gradient_clip_norm: 0.5
+  save_steps: 3000
+  validation_steps: 1000
+  num_workers: 0
+  pin_memory: true
+  epoch_save_interval: 10
+  use_original_branch: False 
+  # 全量微调专用配置
+  full_finetune:
+    unet_learning_rate: 2e-5        # UNet学习率（通常比LoRA更小）
+    controlnet_learning_rate: 1e-5  # ControlNet学习率
+    text_encoder_learning_rate: 5e-6 # 文本编码器学习率（最小）
+    controlnet_text_learning_rate: 5e-6
+    # 训练组件选择c
+    train_unet: true                 # 是否训练UNet
+    train_controlnet: false           # 是否训练ControlNet  
+    train_text_encoder: false        # 是否训练文本编码器（通常不训练）
+    train_vae: false                 # 是否训练VAE（通常不训练）
+    train_controlnet_text: true  # 是否训练ControlTextNet
+    Only_train_TextConditioningEmbedding: false  # 只训练卷积部分 都给False就是一起训。
+    Only_train_Cov: false # 只训练ControlNet主体部分
+    # 优化器配置
+    optimizer_type: "adamw"          # "adamw" 或 "adam"
+    beta1: 0.9
+    beta2: 0.999
+    epsilon: 1e-8
+    
+    # 学习率调度器
+    lr_scheduler: "cosine"           # "linear", "cosine", "constant"
+    lr_warmup_steps: 500             # 预热步数
+    lr_num_cycles: 1                 # cosine调度器的周期数
+    
+    # 梯度累积和检查点
+    gradient_accumulation_steps: 4   # 梯度累积步数（增加有效批次大小）
+    checkpointing_steps: 1000        # 梯度检查点步数（节省内存）
+    
+    # 内存优化
+    use_8bit_adam: false             # 使用8位Adam优化器（节省内存）
+    gradient_checkpointing: false     # 启用梯度检查点
+    
+    # EMA（指数移动平均）
+    use_ema: false                   # 是否使用EMA
+    ema_decay: 0.9999               # EMA衰减率
+    ema_update_after_step: 0        # 开始EMA的步数
+
+# LoRA配置
+lora:
+  unet_rank: 64          # 从 8 增加到 64，大幅提升表达能力
+  controlnet_rank: 32    # 从 4 增加到 32，增强控制网络的适应性
+  unet_alpha: 128        # 从 16 增加到 128，增强学习强度
+  controlnet_alpha: 64   # 从 8 增加到 64，平衡控制网络的学习
+  dropout: 0.1           # 从 0 增加到 0.1，添加正则化防止过拟合
+
+# 输出配置
+output:
+  checkpoint_dir: "./checkpoints_01_10/"
+  log_dir: "./logs"
+  sample_dir: "./samples"
+  
+  # 全量微调输出配置
+  full_finetune_output:
+    save_full_model: false            # 是否保存完整模型
+    save_safetensors: true           # 使用safetensors格式
+    push_to_hub: false               # 是否推送到Hugging Face Hub
+    hub_model_id: null               # Hub模型ID
+    hub_private_repo: true           # 私有仓库
+
+# 验证配置（训练时使用）
+validation:
+  prompts:
+    - "a beautiful landscape with mountains and forests"
+    - "a modern city with buildings and roads"
+    - "agricultural fields with crops"
+  num_samples: 3
+  guidance_scale: 7.5
+  num_inference_steps: 20
+
+# 推理配置（推理时使用）
+inference:
+  # 默认推理参数
+  default_params:
+    guidance_scale: 7.5
+    num_inference_steps: 20
+    image_size: 512  # 可以覆盖data.image_size
+  
+  # 默认提示词（当没有指定prompt时使用）
+  default_prompts:
+    - "a beautiful aerial view of landscape"
+    - "high resolution satellite imagery"
+    - "detailed remote sensing image"
+    - "clear aerial photography"
+  
+  # 单张推理默认设置
+  single:
+    # 如果不指定control_image，从这个目录选择第一张图片
+    default_image_source: "config_data"  # "config_data" 或 "custom_path"
+    # 如果使用custom_path，指定具体路径
+    # default_control_image: "/path/to/default/image.tif"
+    
+    # 默认输出设置
+    auto_output_naming: true  # 是否自动生成输出文件名
+    output_prefix: "generated_"  # 输出文件前缀
+    output_format: "png"  # 输出格式
+  
+  # 批量推理默认设置
+  batch:
+    # 默认使用配置文件中的数据路径
+    use_config_paths: true
+    
+    # 输出设置
+    output_prefix: "batch_"
+    output_format: "png"
+    
+    # 处理设置
+    skip_existing: true  # 跳过已存在的输出文件
+    max_samples: null    # 最大处理样本数，null表示处理所有
+    
+    # 错误处理
+    continue_on_error: true  # 遇到错误时继续处理其他图片
+    error_log: true         # 记录错误日志
+
+precision:
+  use_mixed_precision: false   # 启用混合精度（FP16）
+  use_bf16: false             # 不启用 BF16（受限于硬件）
+
+# 推理性能配置
+performance:
+  # 内存优化
+  enable_cpu_offload: false    # CPU卸载（节省GPU内存但降低速度）
+  enable_sequential_cpu_offload: false  # 顺序CPU卸载
+  enable_model_cpu_offload: false       # 模型CPU卸载
+  
+  # 注意力优化
+  enable_attention_slicing: false  # 注意力切片（节省内存）
+  attention_slice_size: "auto"     # 切片大小
+  
+  # VAE优化
+  enable_vae_slicing: false       # VAE切片
+  enable_vae_tiling: false        # VAE平铺（处理大图像）
+  
+  # 编译优化（需要PyTorch 2.0+）
+  compile_unet: false             # 编译UNet（首次运行较慢，后续加速）
+  compile_vae: false              # 编译VAE
+
+# 日志配置
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  log_to_file: true
+  log_file: "./logs/inference.log"
+  log_format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+# T2L (Text-to-Layout) 专用配置
+t2l:
+  dataloader:
+    use_openearthmap: true
+    use_flair: true
+    use_vaihingen: true
+    use_postdam: true
+    use_gid: true
+    use_skysa: true
+    skysa_jsonl_path: "/home/user/datasets/dataset_release/skysa_dataset.jsonl"
+    batch_size: 8
+    shuffle: true
+    num_workers: 0
+    pin_memory: true
+    target_size: 512
+    resize_mode: 'resize'
+    enable_mask: true
+    mask_ratio_range: [0.1, 0.5]
+    mask_strategies: ['class', 'square', 'rectangle']
+  training:
+    num_epochs: 1000
+    save_steps: 30000
+    validation_steps: 1000
+    epoch_save_interval: 10
+    target_size: 512
+    learning_rate: 5e-5
+    weight_decay: 0.01
+    optimizer_type: 'adamw'
+    lr_scheduler: 'cosine'
+    lr_warmup_steps: 500
+    lr_num_cycles: 1
+    resize_mode: 'resize'
+    lora_checkpoint_path: '/home/user/KnowChange/checkpoints_useful/T2L_model/checkpoint-180000'
+    pretrained_model_name_or_path: 'AI-ModelScope/FLUX.1-Fill-dev'
+    output_dir: '/home/user/KnowChange/T2L_Model/checkpoint_10_29'
+    logging_dir: '/home/user/KnowChange/T2L_Model/logs'
+    gradient_accumulation_steps: 1
+    mixed_precision: 'fp16'
+    report_to: 'tensorboard'
+    rank: 32
+    lora_alpha: 64
+    lora_layers: "attn.to_k, attn.to_q, attn.to_v, attn.to_out.0, attn.add_k_proj, attn.add_q_proj, attn.add_v_proj, attn.to_add_out, ff.net.0.proj, ff.net.2, ff_context.net.0.proj, ff_context.net.2"
+    lora_dropout: 0.1
+    train_text_encoder: false
+    gradient_checkpointing: false
+    revision: null
+    variant: null

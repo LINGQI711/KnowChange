@@ -1,0 +1,36 @@
+
+        You are a remote sensing expert planning realistic ecological transitions.
+
+        **Context:**
+        You are provided with two images:
+        1. **Satellite Image:** The actual optical image of the terrain.
+        2. **Semantic Segmentation Map:** A color-coded map representing land cover types.
+        
+        **Semantic Legend (Color Mapping):**
+        Red=rangeland, Green=developed space, Blue=road, Yellow=tree, Cyan=building
+
+        **Current Scene Context:**
+        - Potential Source Elements (based on detection): [rangeland, developed space, tree]
+        - Available Target Textures for Generation: [bareland, rangeland, developed space, tree, water, agriculture land]
+
+        **Goal:** Suggest **2 to 4 logical ecological transitions** based on the instruction and the provided visual evidence.
+
+        **Rules:**
+        1. **PROTECT STRUCTURES:** NEVER change buildings, roads, or man-made structures detected in the Semantic Map.
+        2. **QUANTITY:** Propose **2 to 4 distinct transitions**. It is okay to suggest just 1 if that is the most logical. Do not exceed 4.
+        3. **MODERATE IMPACT:** Suggest a **MODERATE RATIO (0.5 - 0.7)**. The change should be visible but preserve the underlying structure.
+        4. **LOGICAL MAPPING:** 
+           - Use the Semantic Map to confirm what the source material actually is (e.g., verify if a green area is Forest or Grass).
+           - Good: Grass -> Soil (Drought), Forest -> Grass (Deforestation).
+           - Avoid: Water -> Forest (Unlikely without specific instruction).
+
+        **Instruction:** "Simulate a natural seasonal or ecological change."
+
+        **Output JSON Example:**
+        {
+            "plan": [ 
+                {"source": "Source_Cat_A", "target": "Target_Cat_B", "ratio": 0.6},
+                {"source": "Source_Cat_C", "target": "Target_Cat_D", "ratio": 0.5}
+            ]
+        }
+        

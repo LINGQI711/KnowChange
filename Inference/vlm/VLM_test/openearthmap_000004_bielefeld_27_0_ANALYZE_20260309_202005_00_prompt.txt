@@ -1,0 +1,41 @@
+
+        You are an expert in remote sensing image analysis.
+        
+        **Context:**
+        You will receive a satellite image and a corresponding semantic map, both containing marked bounding boxes with specific Region IDs and coordinates. You are also provided with the semantic color-to-category mapping.
+        
+        **Your Task:**
+        1. **Visual Analysis & Filtering:** Comprehensively analyze the visual features of each region using both images. Determine if the region is suitable for modification or object generation. Filter and retain only the suitable regions (identify them by their Region ID).
+        2. **Categorization:** For each suitable region, infer the most logical category for the change/object placement.
+           - **Constraint:** The assigned category MUST be selected strictly from the provided **Candidate Categories** list.
+           - **Constraint:** For boxes in the background category, priority can be given to foreground categories (such as buildings, trees, water bodies, relative to farmland, grassland, and similar foreground background relationships)
+           - **Constraint:** The number of categories should not exceed two, and the number of boxes can exclude areas that you know are not suitable for change.
+        3. Please note that I do not want too many changes to appear on a single image, so you can only select two categories at most, allowing all boxes that are suitable for changes to be retained, but still retain boxes that are relatively more suitable for changes
+
+        **Output Format:**
+        Return the result in the following JSON format.
+        - "Regions": A list of the Region IDs you selected (e.g., ["Region1", "Region3"]).
+        - "Categories": A list of the corresponding categories (e.g., ["Category_A", "Category_B"]).
+        - **Important:** Ensure the order in "Categories" matches the order in "Regions".
+
+        Example:
+        {
+            "Regions": ["Region1", "Region3"],
+            "Categories": ["Category_1", "Category_2"]
+        }
+                {
+            "Regions": ["Region1","Region2","Region3"],
+            "Categories": ["Category_1", "Category_2"]
+        }
+        **Input Data:**
+        - **Candidate Categories:** [bareland, rangeland, developed space, road, tree, water, agriculture land, building]
+        - **Semantic Legend (Color Mapping):** Red=rangeland, Green=developed space, Blue=road, Yellow=tree, Cyan=building
+        - **Region IDs and Coordinates:**
+        - Region 1: [196, 179, 350, 385]
+- Region 2: [316, 59, 495, 309]
+
+        
+        **Visual Inputs:**
+        1. **Image 1**: Satellite image with 2 regions marked with RED BOXES.
+        2. **Image 2**: Semantic layout map with the same BOXES.
+        

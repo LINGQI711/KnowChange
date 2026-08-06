@@ -1,0 +1,1000 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CAPTAIN | 遥感影像智能成图与编辑平台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Modern Professional Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              heading: ['"Space Grotesk"', "sans-serif"],
+              body: ['"DM Sans"', "sans-serif"],
+            },
+            colors: {
+              primary: {
+                50: "#ecfdf5",
+                100: "#d1fae5",
+                200: "#a7f3d0",
+                300: "#6ee7b7",
+                400: "#34d399",
+                500: "#10b981",
+                600: "#059669",
+                700: "#047857",
+                800: "#065f46",
+                900: "#064e3b",
+              },
+              dark: {
+                50: "#1e293b",
+                100: "#0f172a",
+                200: "#0d1424",
+                300: "#0a0f1e",
+                400: "#070b16",
+                500: "#020408",
+              },
+            },
+            animation: {
+              "glow-pulse": "glow-pulse 2s ease-in-out infinite",
+              float: "float 3s ease-in-out infinite",
+              shimmer: "shimmer 2s linear infinite",
+            },
+            keyframes: {
+              "glow-pulse": {
+                "0%, 100%": {
+                  opacity: "1",
+                  boxShadow: "0 0 20px rgba(16, 185, 129, 0.4)",
+                },
+                "50%": {
+                  opacity: "0.8",
+                  boxShadow: "0 0 30px rgba(16, 185, 129, 0.6)",
+                },
+              },
+              float: {
+                "0%, 100%": { transform: "translateY(0px)" },
+                "50%": { transform: "translateY(-5px)" },
+              },
+              shimmer: {
+                "0%": { backgroundPosition: "-200% 0" },
+                "100%": { backgroundPosition: "200% 0" },
+              },
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="font-body">
+    <div class="flex h-screen bg-dark-500 text-slate-200 overflow-hidden">
+      <!-- Sidebar Navigation (Collapsible) -->
+      <nav
+        id="sidebar-nav"
+        class="w-16 lg:w-20 hover:w-[320px] lg:hover:w-[400px] bg-gradient-to-b from-dark-300 to-dark-400 border-r border-slate-800/50 flex flex-col py-4 lg:py-8 shrink-0 relative z-20 backdrop-blur-xl transition-all duration-300 ease-in-out overflow-hidden group/sidebar"
+      >
+        <!-- Decorative gradient overlay -->
+        <div
+          class="absolute inset-0 bg-gradient-to-b from-primary-500/5 to-transparent pointer-events-none"
+        ></div>
+
+        <div
+          class="flex flex-col gap-2 w-full px-2 group-hover/sidebar:px-4 relative transition-all duration-300"
+          id="nav-buttons"
+        >
+          <button
+            data-mode="RS_INPAINT"
+            class="nav-btn flex items-center gap-4 px-3 group-hover/sidebar:px-4 py-4 rounded-xl transition-all duration-300 border group text-left border-transparent text-slate-400 hover:bg-white/5 hover:text-slate-200 hover:border-slate-700/50 hover:backdrop-blur-sm"
+          >
+            <div
+              class="icon-box w-12 h-12 rounded-xl flex items-center justify-center shrink-0 transition-all duration-300 bg-slate-800/30 text-slate-500 group-hover:bg-primary-500/10 group-hover:text-primary-400 group-hover:shadow-lg group-hover:shadow-primary-500/10"
+            >
+              <i class="fas fa-pencil-alt text-lg"></i>
+            </div>
+            <div
+              class="flex flex-col opacity-0 group-hover/sidebar:opacity-100 transition-opacity duration-300 whitespace-nowrap"
+            >
+              <span
+                class="block text-base font-semibold tracking-wide font-heading"
+                >AI Gen</span
+              >
+              <span class="text-xs text-slate-600 group-hover:text-slate-500"
+                >智能生成</span
+              >
+            </div>
+          </button>
+          <button
+            data-mode="RS_SEMANTIC_LAYOUT"
+            class="nav-btn flex items-center gap-4 px-3 group-hover/sidebar:px-4 py-4 rounded-xl transition-all duration-300 border group text-left border-transparent text-slate-400 hover:bg-white/5 hover:text-slate-200 hover:border-slate-700/50 hover:backdrop-blur-sm"
+          >
+            <div
+              class="icon-box w-12 h-12 rounded-xl flex items-center justify-center shrink-0 transition-all duration-300 bg-slate-800/30 text-slate-500 group-hover:bg-primary-500/10 group-hover:text-primary-400 group-hover:shadow-lg group-hover:shadow-primary-500/10"
+            >
+              <i class="fas fa-layer-group text-lg"></i>
+            </div>
+            <div
+              class="flex flex-col opacity-0 group-hover/sidebar:opacity-100 transition-opacity duration-300 whitespace-nowrap"
+            >
+              <span
+                class="block text-base font-semibold tracking-wide font-heading"
+                >Semantic & Layout</span
+              >
+              <span class="text-xs text-slate-600 group-hover:text-slate-500"
+                >语义编辑与布局生成</span
+              >
+            </div>
+          </button>
+        </div>
+
+        <div
+          class="mt-auto px-2 group-hover/sidebar:px-6 relative transition-all duration-300"
+        >
+          <div
+            class="p-3 group-hover/sidebar:p-4 rounded-xl bg-slate-800/20 border border-slate-700/30 backdrop-blur-sm transition-all duration-300"
+          >
+            <div class="flex items-center gap-3">
+              <div
+                class="w-8 h-8 rounded-lg bg-primary-500/20 flex items-center justify-center shrink-0"
+              >
+                <i class="fas fa-info text-primary-400 text-xs"></i>
+              </div>
+              <div
+                class="flex-1 opacity-0 group-hover/sidebar:opacity-100 transition-opacity duration-300 whitespace-nowrap"
+              >
+                <p class="text-[10px] text-slate-400 leading-relaxed">
+                  选择模式开始编辑
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Control Panel (Right Side) -->
+      <aside
+        class="w-72 lg:w-80 xl:w-96 bg-gradient-to-b from-dark-300/95 to-dark-400/95 border-r border-slate-800/50 p-4 lg:p-6 flex flex-col h-full shrink-0 shadow-2xl z-10 backdrop-blur-xl relative"
+      >
+        <!-- Decorative elements -->
+        <div
+          class="absolute top-0 right-0 w-32 h-32 bg-primary-500/5 rounded-full blur-3xl pointer-events-none"
+        ></div>
+
+        <!-- Logo Section (Replaced Inputs) -->
+        <div class="border-b border-slate-700/50 pb-4 shrink-0 relative">
+          <div class="flex justify-center">
+            <div
+              class="logo-container relative p-2 rounded-xl bg-gradient-to-br from-slate-100 to-slate-200 backdrop-blur-sm border border-slate-300/50 shadow-lg"
+            >
+              <img
+                src="logo.png"
+                alt="CAPTAIN Logo"
+                class="relative h-12 w-auto object-contain"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col flex-1 min-h-0 mt-6 gap-6 relative">
+          <!-- Fixed Inputs Section -->
+          <div class="flex flex-col gap-6 shrink-0">
+            <!-- Base Image Input - Click Source Image area to upload -->
+            <div id="section-base-image" class="space-y-3">
+              <label
+                class="text-xs font-semibold text-slate-500 uppercase tracking-widest flex items-center gap-2"
+                ><i class="fas fa-satellite text-primary-500/50"></i> Base Image
+                <span
+                  id="base-image-optional"
+                  class="hidden text-[10px] text-slate-600 normal-case font-normal ml-1"
+                  >(可选)</span
+                >
+              </label>
+              <div
+                class="relative border-2 border-slate-700/50 rounded-xl bg-slate-900/30 backdrop-blur-sm p-4"
+              >
+                <div
+                  id="file-path-base"
+                  class="hidden items-center gap-3 text-primary-400"
+                >
+                  <div
+                    class="w-10 h-10 rounded-lg bg-primary-500/20 flex items-center justify-center shrink-0"
+                  >
+                    <i class="fas fa-check text-lg"></i>
+                  </div>
+                  <span
+                    id="file-name-base"
+                    class="text-xs font-semibold tracking-wide truncate flex-1"
+                  ></span>
+                  <button
+                    id="btn-remove-base"
+                    class="w-8 h-8 rounded-lg bg-rose-500/20 flex items-center justify-center shrink-0 hover:bg-rose-500/40 transition-all duration-200 z-10"
+                    title="Remove Base Image"
+                  >
+                    <i class="fas fa-times text-rose-400 text-sm"></i>
+                  </button>
+                </div>
+                <div
+                  id="upload-placeholder-base"
+                  class="flex items-center gap-3 text-slate-500"
+                >
+                  <div
+                    class="w-10 h-10 rounded-lg bg-slate-800/50 flex items-center justify-center shrink-0"
+                  >
+                    <i class="fas fa-mouse-pointer text-lg"></i>
+                  </div>
+                  <span class="text-xs font-medium tracking-wide truncate"
+                    >选择鼠标工具后，点击左上方 Source Image 区域上传图片</span
+                  >
+                </div>
+              </div>
+              <input
+                type="file"
+                id="file-base"
+                class="hidden"
+                accept="image/*"
+              />
+            </div>
+
+            <!-- Semantic Input - Click Input Semantic area to upload -->
+            <div class="space-y-3">
+              <label
+                class="text-xs font-semibold text-slate-500 uppercase tracking-widest flex items-center gap-2"
+                ><i class="fas fa-layer-group text-primary-500/50"></i> Semantic
+                Map</label
+              >
+              <div
+                class="relative border-2 border-slate-700/50 rounded-xl bg-slate-900/30 backdrop-blur-sm p-4"
+              >
+                <div
+                  id="file-path-semantic"
+                  class="hidden items-center gap-3 text-primary-400"
+                >
+                  <div
+                    class="w-10 h-10 rounded-lg bg-primary-500/20 flex items-center justify-center shrink-0"
+                  >
+                    <i class="fas fa-check text-lg"></i>
+                  </div>
+                  <span
+                    id="file-name-semantic"
+                    class="text-xs font-semibold tracking-wide truncate flex-1"
+                  ></span>
+                  <button
+                    id="btn-remove-semantic"
+                    class="w-8 h-8 rounded-lg bg-rose-500/20 flex items-center justify-center shrink-0 hover:bg-rose-500/40 transition-all duration-200 z-10"
+                    title="Remove Semantic Map"
+                  >
+                    <i class="fas fa-times text-rose-400 text-sm"></i>
+                  </button>
+                </div>
+                <div
+                  id="upload-placeholder-semantic"
+                  class="flex items-center gap-3 text-slate-500"
+                >
+                  <div
+                    class="w-10 h-10 rounded-lg bg-slate-800/50 flex items-center justify-center shrink-0"
+                  >
+                    <i class="fas fa-mouse-pointer text-lg"></i>
+                  </div>
+                  <span class="text-xs font-medium tracking-wide truncate"
+                    >选择鼠标工具后，点击右上方 Input Semantic
+                    区域上传图片</span
+                  >
+                </div>
+              </div>
+              <input
+                type="file"
+                id="file-semantic"
+                class="hidden"
+                accept="image/*"
+              />
+            </div>
+          </div>
+
+          <!-- Flexible Legend Control -->
+          <div
+            class="flex-1 flex flex-col min-h-0 border-t border-slate-700/50 pt-6"
+          >
+            <div class="flex justify-between items-center mb-4 shrink-0">
+              <span
+                class="text-xs font-semibold text-slate-500 uppercase tracking-widest flex items-center gap-2"
+              >
+                <i class="fas fa-palette text-primary-500/50"></i> Legend
+              </span>
+              <div class="flex gap-2">
+                <button
+                  id="btn-add-category"
+                  class="px-3 py-2 rounded-lg bg-primary-500/10 text-primary-400 hover:bg-primary-500/20 text-xs font-semibold tracking-tight transition-all duration-300 border border-primary-500/20 hover:border-primary-500/40 hover:shadow-lg hover:shadow-primary-500/10 cursor-pointer"
+                  title="Add New Category"
+                >
+                  <i class="fas fa-plus"></i>
+                </button>
+                <button
+                  id="btn-download-template"
+                  class="px-3 py-2 rounded-lg bg-slate-800/50 text-slate-400 hover:text-primary-400 hover:bg-slate-700/50 text-xs font-semibold tracking-tight transition-all duration-300 border border-slate-700/50 hover:border-primary-500/30 hover:shadow-lg hover:shadow-primary-500/5"
+                  title="Download Template"
+                >
+                  <i class="fas fa-download"></i>
+                </button>
+                <label
+                  class="px-4 py-2 rounded-lg bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 text-xs font-semibold tracking-tight transition-all duration-300 cursor-pointer border border-blue-500/20 hover:border-blue-500/40 hover:shadow-lg hover:shadow-blue-500/10"
+                >
+                  <i class="fas fa-upload mr-1.5"></i>UPLOAD
+                  <input
+                    type="file"
+                    id="file-json"
+                    accept=".json"
+                    class="hidden"
+                  />
+                </label>
+              </div>
+            </div>
+
+            <div
+              id="legend-container"
+              class="flex-1 overflow-y-auto pr-1 custom-scrollbar space-y-2"
+            >
+              <!-- Items injected by JS -->
+            </div>
+            <!-- Empty Legend State -->
+            <div
+              id="legend-empty"
+              class="text-center py-6 border-2 border-dashed border-slate-700/50 rounded-xl bg-slate-900/20 backdrop-blur-sm"
+            >
+              <div class="flex flex-col items-center gap-2">
+                <div
+                  class="w-12 h-12 rounded-xl bg-slate-800/50 flex items-center justify-center"
+                >
+                  <i class="fas fa-file-code text-slate-600 text-lg"></i>
+                </div>
+                <span class="text-xs text-slate-500 font-medium"
+                  >Upload JSON to define legend</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Prompt Section (Visible in Semantic Edit / Layout Gen) -->
+          <div
+            id="prompt-section"
+            class="hidden border-t border-slate-700/50 pt-4 mt-4"
+          >
+            <div class="space-y-3">
+              <label
+                class="text-xs font-semibold text-slate-500 uppercase tracking-widest flex items-center gap-2"
+              >
+                <i class="fas fa-magic text-primary-500/50"></i> Region Prompt
+                <span class="text-[10px] text-slate-600 normal-case font-normal"
+                  >(for rectangle selection)</span
+                >
+              </label>
+              <textarea
+                id="region-prompt-input"
+                rows="2"
+                class="w-full px-4 py-3 bg-slate-900/50 border border-slate-700/50 rounded-xl text-sm text-slate-200 placeholder-slate-600 focus:border-primary-500/50 focus:ring-1 focus:ring-primary-500/30 focus:outline-none transition-all duration-200 resize-none"
+                placeholder="描述虚线框区域应该生成的地物类别，例如：grassland, water, woodland..."
+              ></textarea>
+              <p class="text-[10px] text-slate-600">
+                <i class="fas fa-info-circle mr-1"></i
+                >使用矩形工具绘制区域后，此提示词将指导该区域的生成
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Generate Mode Selection -->
+        <div
+          id="generate-mode-section"
+          class="mt-4 pt-4 border-t border-slate-700/50 shrink-0"
+        >
+          <label
+            class="text-xs font-semibold text-slate-500 uppercase tracking-widest flex items-center gap-2 mb-3"
+          >
+            <i class="fas fa-cogs text-primary-500/50"></i> Generate Mode
+          </label>
+          <div class="flex gap-2">
+            <button
+              id="btn-gen-all"
+              data-gen-mode="all"
+              class="gen-mode-btn flex-1 px-3 py-2.5 rounded-lg text-xs font-semibold tracking-tight transition-all duration-300 border cursor-pointer bg-primary-500/20 text-primary-400 border-primary-500/40"
+              title="生成语义图和合成图"
+            >
+              <i class="fas fa-layer-group mr-1.5"></i>All
+            </button>
+            <button
+              id="btn-gen-semantic"
+              data-gen-mode="semantic"
+              class="gen-mode-btn flex-1 px-3 py-2.5 rounded-lg text-xs font-semibold tracking-tight transition-all duration-300 border cursor-pointer bg-slate-800/50 text-slate-400 border-slate-700/50 hover:bg-slate-700/50 hover:text-slate-300"
+              title="仅生成语义图"
+            >
+              <i class="fas fa-map mr-1.5"></i>Semantic
+            </button>
+            <button
+              id="btn-gen-image"
+              data-gen-mode="image"
+              class="gen-mode-btn flex-1 px-3 py-2.5 rounded-lg text-xs font-semibold tracking-tight transition-all duration-300 border cursor-pointer bg-slate-800/50 text-slate-400 border-slate-700/50 hover:bg-slate-700/50 hover:text-slate-300"
+              title="仅生成合成图"
+            >
+              <i class="fas fa-image mr-1.5"></i>Image
+            </button>
+          </div>
+        </div>
+
+        <button
+          id="btn-generate"
+          class="mt-4 py-4 rounded-xl font-heading font-semibold text-sm flex items-center justify-center gap-3 transition-all duration-300 uppercase tracking-widest shadow-xl bg-gradient-to-r from-primary-600 via-primary-500 to-primary-400 hover:from-primary-500 hover:via-primary-400 hover:to-primary-300 text-white shadow-primary-900/30 transform active:scale-[0.98] shrink-0 relative overflow-hidden group"
+        >
+          <div
+            class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700"
+          ></div>
+          <i id="generate-icon" class="fas fa-bolt relative z-10"></i>
+          <span id="generate-text" class="relative z-10">Generate</span>
+        </button>
+      </aside>
+
+      <!-- Main Workspace -->
+      <section
+        class="flex-1 flex flex-col min-w-0 bg-dark-500 relative overflow-hidden"
+      >
+        <!-- Background effects -->
+        <div
+          class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary-900/20 via-dark-500 to-dark-500 opacity-60 pointer-events-none"
+        ></div>
+        <div
+          class="absolute inset-0 opacity-[0.02] pointer-events-none"
+          style="
+            background-image:
+              linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+              linear-gradient(
+                90deg,
+                rgba(255, 255, 255, 0.1) 1px,
+                transparent 1px
+              );
+            background-size: 50px 50px;
+          "
+        ></div>
+        <!-- Ambient glow effects -->
+        <div
+          class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary-500/5 rounded-full blur-[100px] pointer-events-none"
+        ></div>
+        <div
+          class="absolute bottom-1/4 right-1/4 w-64 h-64 bg-blue-500/5 rounded-full blur-[80px] pointer-events-none"
+        ></div>
+
+        <!-- Header with Toolbar -->
+        <header
+          class="h-16 lg:h-20 border-b border-slate-800/30 flex items-center justify-between px-4 lg:px-8 shrink-0 relative z-10 backdrop-blur-md bg-dark-500/50"
+        >
+          <div>
+            <h2
+              class="font-heading text-base lg:text-lg font-semibold text-slate-100 flex items-center gap-2"
+            >
+              <span
+                class="w-2 h-2 rounded-full bg-primary-500 animate-pulse"
+              ></span>
+              Workspace
+            </h2>
+            <span
+              id="mode-display"
+              class="text-[9px] lg:text-[10px] text-primary-400 font-mono uppercase tracking-widest"
+              >AI GEN</span
+            >
+          </div>
+
+          <!-- Toolbar (Visible in Edit/Layout modes) -->
+          <div
+            id="toolbar"
+            class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 hidden"
+          >
+            <div
+              class="flex bg-dark-300/90 rounded-2xl p-2 border border-slate-700/30 shadow-2xl shadow-black/50 backdrop-blur-xl gap-1.5 items-center relative"
+            >
+              <button
+                id="btn-tool-mouse"
+                title="Mouse Tool (Select Input)"
+                class="tool-btn w-11 h-11 rounded-xl flex items-center justify-center transition-all duration-200 bg-gradient-to-br from-primary-500 to-primary-600 text-white shadow-lg shadow-primary-500/30"
+              >
+                <i class="fas fa-mouse-pointer text-sm"></i>
+              </button>
+              <button
+                id="btn-tool-brush"
+                title="Brush Tool"
+                class="tool-btn w-11 h-11 rounded-xl flex items-center justify-center transition-all duration-200 text-slate-400 hover:bg-slate-700/50 hover:text-slate-200"
+              >
+                <i class="fas fa-paint-brush text-sm"></i>
+              </button>
+              <button
+                id="btn-tool-poly"
+                title="Polygon Tool"
+                class="tool-btn w-11 h-11 rounded-xl flex items-center justify-center transition-all duration-200 text-slate-400 hover:bg-slate-700/50 hover:text-slate-200"
+              >
+                <i class="fas fa-pen-nib text-sm"></i>
+              </button>
+              <button
+                id="btn-tool-rect"
+                title="Rectangle Tool"
+                class="tool-btn w-11 h-11 rounded-xl flex items-center justify-center transition-all duration-200 text-slate-400 hover:bg-slate-700/50 hover:text-slate-200"
+              >
+                <i class="fas fa-vector-square text-sm"></i>
+              </button>
+              <button
+                id="btn-tool-eraser"
+                title="Eraser"
+                class="tool-btn w-11 h-11 rounded-xl flex items-center justify-center transition-all duration-200 text-slate-400 hover:bg-slate-700/50 hover:text-slate-200"
+              >
+                <i class="fas fa-eraser text-sm"></i>
+              </button>
+              <button
+                id="btn-tool-fill"
+                title="Fill Connected Region (Change Color)"
+                class="tool-btn w-11 h-11 rounded-xl flex items-center justify-center transition-all duration-200 text-slate-400 hover:bg-slate-700/50 hover:text-slate-200"
+              >
+                <i class="fas fa-fill-drip text-sm"></i>
+              </button>
+              <div class="w-px bg-slate-700/50 mx-1.5 self-center h-7"></div>
+              <button
+                id="btn-tool-clear-rect"
+                title="Clear Rectangle Mask"
+                class="tool-btn w-11 h-11 rounded-xl flex items-center justify-center transition-all duration-200 text-slate-400 hover:text-amber-400 hover:bg-amber-950/30"
+              >
+                <i class="fas fa-border-none text-sm"></i>
+              </button>
+              <button
+                id="btn-tool-clear"
+                title="Clear All Edits"
+                class="tool-btn w-11 h-11 rounded-xl flex items-center justify-center transition-all duration-200 text-slate-400 hover:text-rose-400 hover:bg-rose-950/30"
+              >
+                <i class="fas fa-trash-alt text-sm"></i>
+              </button>
+
+              <!-- Slider Popover -->
+              <div
+                id="slider-container"
+                class="absolute top-full left-1/2 -translate-x-1/2 mt-4 bg-dark-300/95 backdrop-blur-xl border border-slate-700/30 rounded-xl px-5 py-3 flex items-center gap-4 shadow-2xl shadow-black/50 w-max z-50"
+              >
+                <span
+                  id="slider-label"
+                  class="text-[10px] text-slate-500 font-mono font-semibold uppercase w-12 text-right tracking-wider"
+                  >brush</span
+                >
+                <input
+                  type="range"
+                  id="slider-input"
+                  min="1"
+                  max="100"
+                  value="20"
+                  class="w-36 h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-primary-500"
+                />
+                <span
+                  id="slider-value"
+                  class="text-[10px] text-white font-mono w-8 tabular-nums"
+                  >20px</span
+                >
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- Canvas Area -->
+        <div class="flex-1 min-h-0 relative z-0">
+          <div
+            id="container-preview"
+            class="w-full h-full overflow-y-auto p-4 lg:p-6 xl:p-8 custom-scrollbar"
+          >
+            <div
+              class="flex flex-col gap-4 lg:gap-6 xl:gap-8 max-w-[1400px] mx-auto pb-20"
+            >
+              <!-- Row 1 -->
+              <div
+                id="grid-row-1"
+                class="grid grid-cols-2 gap-4 lg:gap-6 xl:gap-8 w-full"
+              >
+                <!-- Box 1: Source Image -->
+                <div
+                  class="flex flex-col gap-2 lg:gap-3"
+                  id="box-source-image-wrapper"
+                >
+                  <div
+                    class="canvas-box bg-gradient-to-br from-dark-200/80 to-dark-300/80 border border-slate-700/30 rounded-xl lg:rounded-2xl overflow-hidden flex flex-col relative shadow-2xl shadow-black/30 items-center justify-center aspect-square w-full transition-all duration-300 hover:border-slate-600/50 hover:shadow-primary-500/5 backdrop-blur-sm group"
+                  >
+                    <div id="canvas-wrapper-base" class="w-full h-full"></div>
+                  </div>
+                  <div class="flex items-center justify-center gap-2 px-2">
+                    <span class="w-2 h-2 rounded-full bg-primary-500"></span>
+                    <span
+                      class="text-xs lg:text-sm text-primary-400 font-semibold uppercase tracking-wider"
+                      >Source Image</span
+                    >
+                  </div>
+                </div>
+                <!-- Box 2: Input Semantic -->
+                <div
+                  class="flex flex-col gap-2 lg:gap-3"
+                  id="box-input-semantic-wrapper"
+                >
+                  <div
+                    id="box-input-semantic"
+                    class="canvas-box bg-gradient-to-br from-dark-200/80 to-dark-300/80 border border-slate-700/30 rounded-xl lg:rounded-2xl overflow-hidden flex flex-col relative shadow-2xl shadow-black/30 items-center justify-center aspect-square w-full transition-all duration-300 hover:border-slate-600/50 hover:shadow-primary-500/5 backdrop-blur-sm group"
+                  >
+                    <div id="canvas-wrapper-input" class="w-full h-full"></div>
+                  </div>
+                  <div class="flex items-center justify-center gap-2 px-2">
+                    <span class="w-2 h-2 rounded-full bg-cyan-500"></span>
+                    <span
+                      id="input-semantic-label"
+                      class="text-xs lg:text-sm text-cyan-400 font-semibold uppercase tracking-wider"
+                      >Source Semantic</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <!-- Row 2 -->
+              <div
+                id="grid-row-2"
+                class="grid grid-cols-2 gap-4 lg:gap-6 xl:gap-8 w-full"
+              >
+                <!-- Box 3: Synthesized Result -->
+                <div
+                  class="flex flex-col gap-2 lg:gap-3"
+                  id="box-result-wrapper"
+                >
+                  <div
+                    id="box-result"
+                    class="canvas-box bg-gradient-to-br from-dark-200/80 to-dark-300/80 border border-slate-700/30 rounded-xl lg:rounded-2xl overflow-hidden flex flex-col relative shadow-2xl shadow-black/30 items-center justify-center aspect-square w-full transition-all duration-300 hover:border-slate-600/50 hover:shadow-primary-500/5 backdrop-blur-sm group"
+                  >
+                    <div
+                      id="output-result"
+                      class="w-full h-full relative flex flex-col items-center justify-center"
+                    >
+                      <img
+                        id="output-result-img"
+                        class="w-full h-full object-contain hidden"
+                      />
+                      <!-- Loading State -->
+                      <div
+                        id="output-result-loading"
+                        class="flex-col items-center gap-5 hidden"
+                      >
+                        <div class="loading-spinner">
+                          <div class="spinner-ring"></div>
+                          <div class="spinner-ring"></div>
+                          <div class="spinner-ring"></div>
+                          <div class="spinner-core"></div>
+                        </div>
+                        <div class="flex flex-col items-center gap-2">
+                          <span
+                            class="text-sm font-semibold text-primary-400 tracking-wide"
+                            >Synthesizing...</span
+                          >
+                          <span class="text-xs text-slate-500"
+                            >AI model processing</span
+                          >
+                        </div>
+                        <div class="loading-progress-bar">
+                          <div class="loading-progress-fill"></div>
+                        </div>
+                      </div>
+                      <!-- Placeholder State -->
+                      <div
+                        id="output-result-placeholder"
+                        class="flex flex-col items-center gap-4 opacity-40"
+                      >
+                        <div
+                          class="w-16 h-16 rounded-2xl bg-slate-800/50 flex items-center justify-center"
+                        >
+                          <i class="fas fa-cube text-3xl text-slate-600"></i>
+                        </div>
+                        <span class="text-sm font-medium text-slate-500"
+                          >Pending Generation...</span
+                        >
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 px-2">
+                    <div class="flex items-center gap-2">
+                      <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+                      <span
+                        class="text-xs lg:text-sm text-blue-400 font-semibold uppercase tracking-wider"
+                        >Synthesized Result</span
+                      >
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <button
+                        id="btn-use-result-as-input"
+                        class="download-btn px-2 lg:px-3 py-1 lg:py-1.5 rounded-lg bg-primary-500/10 text-primary-400 hover:bg-primary-500/20 text-[10px] lg:text-xs font-semibold tracking-tight transition-all duration-300 border border-primary-500/20 hover:border-primary-500/40 cursor-pointer hidden"
+                        title="Use as Base Image"
+                      >
+                        <i class="fas fa-arrow-up mr-1"></i
+                        ><span class="hidden sm:inline">As Input</span>
+                      </button>
+                      <button
+                        id="btn-download-result"
+                        class="download-btn px-2 lg:px-3 py-1 lg:py-1.5 rounded-lg bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 text-[10px] lg:text-xs font-semibold tracking-tight transition-all duration-300 border border-blue-500/20 hover:border-blue-500/40 cursor-pointer hidden"
+                        title="Download Result Image"
+                      >
+                        <i class="fas fa-download mr-1"></i
+                        ><span class="hidden sm:inline">Download</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <!-- Box 4: Semantic Check -->
+                <div
+                  class="flex flex-col gap-2 lg:gap-3"
+                  id="box-semantic-check-wrapper"
+                >
+                  <div
+                    id="box-semantic-check"
+                    class="canvas-box bg-gradient-to-br from-dark-200/80 to-dark-300/80 border border-slate-700/30 rounded-xl lg:rounded-2xl overflow-hidden flex flex-col relative shadow-2xl shadow-black/30 items-center justify-center aspect-square w-full transition-all duration-300 hover:border-slate-600/50 hover:shadow-primary-500/5 backdrop-blur-sm group"
+                  >
+                    <div
+                      id="output-semantic"
+                      class="w-full h-full relative flex flex-col items-center justify-center"
+                    >
+                      <img
+                        id="output-semantic-img"
+                        class="w-full h-full object-contain hidden"
+                      />
+                      <!-- Loading State -->
+                      <div
+                        id="output-semantic-loading"
+                        class="flex-col items-center gap-5 hidden"
+                      >
+                        <div class="loading-spinner amber">
+                          <div class="spinner-ring"></div>
+                          <div class="spinner-ring"></div>
+                          <div class="spinner-ring"></div>
+                          <div class="spinner-core"></div>
+                        </div>
+                        <div class="flex flex-col items-center gap-2">
+                          <span
+                            class="text-sm font-semibold text-amber-400 tracking-wide"
+                            >Analyzing...</span
+                          >
+                          <span class="text-xs text-slate-500"
+                            >Semantic extraction</span
+                          >
+                        </div>
+                        <div class="loading-progress-bar amber">
+                          <div class="loading-progress-fill"></div>
+                        </div>
+                      </div>
+                      <!-- Placeholder State -->
+                      <div
+                        id="output-semantic-placeholder"
+                        class="flex flex-col items-center gap-4 opacity-40"
+                      >
+                        <div
+                          class="w-16 h-16 rounded-2xl bg-slate-800/50 flex items-center justify-center"
+                        >
+                          <i
+                            class="fas fa-layer-group text-3xl text-slate-600"
+                          ></i>
+                        </div>
+                        <span class="text-sm font-medium text-slate-500"
+                          >Pending Feedback...</span
+                        >
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 px-2">
+                    <div class="flex items-center gap-2">
+                      <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                      <span
+                        class="text-xs lg:text-sm text-amber-400 font-semibold uppercase tracking-wider"
+                        >Semantic Check</span
+                      >
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <button
+                        id="btn-use-semantic-as-input"
+                        class="download-btn px-2 lg:px-3 py-1 lg:py-1.5 rounded-lg bg-primary-500/10 text-primary-400 hover:bg-primary-500/20 text-[10px] lg:text-xs font-semibold tracking-tight transition-all duration-300 border border-primary-500/20 hover:border-primary-500/40 cursor-pointer hidden"
+                        title="Use as Semantic Map"
+                      >
+                        <i class="fas fa-arrow-up mr-1"></i
+                        ><span class="hidden sm:inline">As Input</span>
+                      </button>
+                      <button
+                        id="btn-download-semantic"
+                        class="download-btn px-2 lg:px-3 py-1 lg:py-1.5 rounded-lg bg-amber-500/10 text-amber-400 hover:bg-amber-500/20 text-[10px] lg:text-xs font-semibold tracking-tight transition-all duration-300 border border-amber-500/20 hover:border-amber-500/40 cursor-pointer hidden"
+                        title="Download Semantic Image"
+                      >
+                        <i class="fas fa-download mr-1"></i
+                        ><span class="hidden sm:inline">Download</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- History Footer -->
+        <div
+          class="h-32 lg:h-40 border-t border-slate-800/30 bg-gradient-to-r from-dark-300/90 via-dark-400/90 to-dark-300/90 p-3 lg:p-4 shrink-0 backdrop-blur-xl relative"
+        >
+          <!-- Subtle top glow -->
+          <div
+            class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary-500/30 to-transparent"
+          ></div>
+
+          <div class="flex items-center gap-2.5 mb-3 px-2">
+            <div
+              class="w-6 h-6 rounded-lg bg-slate-800/50 flex items-center justify-center"
+            >
+              <i class="fas fa-history text-primary-500/70 text-[10px]"></i>
+            </div>
+            <span
+              class="text-[10px] font-semibold text-slate-500 uppercase tracking-widest"
+              >History</span
+            >
+          </div>
+          <div
+            id="history-container"
+            class="flex gap-4 overflow-x-auto h-[calc(100%-2rem)] items-center px-2 pb-2 custom-scrollbar"
+          >
+            <!-- History items via JS -->
+            <div
+              id="history-empty"
+              class="w-full flex flex-col items-center justify-center text-slate-700 gap-3 opacity-60"
+            >
+              <div
+                class="w-12 h-12 rounded-xl bg-slate-800/30 flex items-center justify-center"
+              >
+                <i class="fas fa-folder-open text-xl text-slate-700"></i>
+              </div>
+              <span
+                class="text-[10px] uppercase tracking-widest font-semibold text-slate-600"
+                >No Records</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Modern Modal System -->
+    <div id="modal-overlay" class="fixed inset-0 z-50 hidden">
+      <!-- Backdrop with blur -->
+      <div
+        id="modal-backdrop"
+        class="absolute inset-0 bg-dark-500/80 backdrop-blur-sm transition-opacity duration-300 opacity-0"
+      ></div>
+
+      <!-- Modal Container -->
+      <div class="absolute inset-0 flex items-center justify-center p-4">
+        <div
+          id="modal-content"
+          class="relative w-full max-w-md transform transition-all duration-300 scale-95 opacity-0"
+        >
+          <!-- Modal Card -->
+          <div
+            class="bg-gradient-to-b from-dark-200 to-dark-300 rounded-2xl border border-slate-700/50 shadow-2xl overflow-hidden"
+          >
+            <!-- Header -->
+            <div id="modal-header" class="px-6 pt-6 pb-4">
+              <div class="flex items-start gap-4">
+                <!-- Icon -->
+                <div
+                  id="modal-icon"
+                  class="shrink-0 w-12 h-12 rounded-xl flex items-center justify-center"
+                >
+                  <!-- Icon will be inserted dynamically -->
+                </div>
+                <!-- Title & Message -->
+                <div class="flex-1 min-w-0">
+                  <h3
+                    id="modal-title"
+                    class="text-lg font-heading font-semibold text-slate-100 mb-1"
+                  ></h3>
+                  <p
+                    id="modal-message"
+                    class="text-sm text-slate-400 leading-relaxed"
+                  ></p>
+                </div>
+                <!-- Close button for alerts -->
+                <button
+                  id="modal-close-x"
+                  class="shrink-0 w-8 h-8 rounded-lg flex items-center justify-center text-slate-500 hover:text-slate-300 hover:bg-slate-700/50 transition-all hidden"
+                >
+                  <i class="fas fa-times"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Input Container (for prompt modals) -->
+            <div id="modal-input-container" class="px-6 pb-4 hidden">
+              <input
+                id="modal-input"
+                type="text"
+                class="w-full px-4 py-3 bg-dark-400 border border-slate-600/50 rounded-xl text-slate-200 placeholder-slate-500 focus:outline-none focus:border-primary-500/50 focus:ring-2 focus:ring-primary-500/20 transition-all"
+                placeholder=""
+              />
+            </div>
+
+            <!-- Footer with actions -->
+            <div
+              id="modal-footer"
+              class="px-6 pb-6 flex items-center gap-3 justify-end"
+            >
+              <button
+                id="modal-btn-cancel"
+                class="px-5 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-700/50 transition-all hidden"
+              >
+                取消
+              </button>
+              <button
+                id="modal-btn-confirm"
+                class="px-5 py-2.5 rounded-xl text-sm font-medium bg-gradient-to-r from-primary-500 to-primary-600 text-white hover:from-primary-400 hover:to-primary-500 shadow-lg shadow-primary-500/25 transition-all"
+              >
+                确定
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div
+      id="toast-container"
+      class="fixed bottom-6 right-6 z-50 flex flex-col gap-3 pointer-events-none"
+    ></div>
+
+    <!-- Model Loading Banner (首次加载提示横幅) -->
+    <div
+      id="model-loading-banner"
+      class="fixed top-0 left-0 right-0 z-50 transform -translate-y-full transition-transform duration-500 ease-out"
+    >
+      <div
+        class="bg-gradient-to-r from-amber-500/90 to-orange-500/90 backdrop-blur-sm border-b border-amber-400/50 shadow-lg"
+      >
+        <div class="max-w-7xl mx-auto px-4 py-3">
+          <div class="flex items-center justify-center gap-3">
+            <div class="flex items-center gap-2">
+              <svg
+                class="animate-spin h-5 w-5 text-white"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+              >
+                <circle
+                  class="opacity-25"
+                  cx="12"
+                  cy="12"
+                  r="10"
+                  stroke="currentColor"
+                  stroke-width="4"
+                ></circle>
+                <path
+                  class="opacity-75"
+                  fill="currentColor"
+                  d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                ></path>
+              </svg>
+              <span class="text-white font-medium text-sm">
+                <i class="fas fa-info-circle mr-1"></i>
+                首次生成需要加载AI模型，这可能需要较长时间，请耐心等待...
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/canvas.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,85 @@
+# ============================================================
+# Train_L2M 配置文件
+# 用于 FLUX / T2L (Text-to-Layout) 模型微调
+# ============================================================
+# 使用方法：
+#   from config import load_config
+#   cfg = load_config("config/config.yaml")
+# ============================================================
+
+# === T2L Dataloader 配置 ===
+t2l:
+  dataloader:
+    # 数据集开关（按需开启/关闭）
+    use_openearthmap: true
+    use_flair: true
+    use_vaihingen: true
+    use_postdam: true
+    use_gid: true
+    use_skysa: false
+
+    # Skysa 数据集路径（仅 use_skysa: true 时需要）
+    skysa_jsonl_path: "/home/user/datasets/dataset_release/skysa_dataset.jsonl"
+
+    # DataLoader 参数
+    batch_size: 8
+    shuffle: true
+    num_workers: 0
+    pin_memory: true
+
+    # 图像处理
+    target_size: 512
+    resize_mode: 'resize'
+
+    # Mask 配置
+    enable_mask: true
+    mask_ratio_range: [0.1, 0.5]
+    mask_strategies: ['class', 'square', 'rectangle']
+
+  training:
+    # 预训练模型（支持 HuggingFace / ModelScope）
+    # 推荐：AI-ModelScope/FLUX.1-Fill-dev
+    pretrained_model_name_or_path: 'AI-ModelScope/FLUX.1-Fill-dev'
+    revision: null
+    variant: null
+
+    # LoRA checkpoint 路径（可留空，从头训练）
+    lora_checkpoint_path: null
+
+    # 输出路径
+    output_dir: './checkpoints'
+    logging_dir: './logs'
+
+    # 训练超参数
+    num_epochs: 100
+    save_steps: 3000
+    validation_steps: 1000
+    epoch_save_interval: 10
+    target_size: 512
+    learning_rate: 5.0e-5
+    weight_decay: 0.01
+
+    # 优化器
+    optimizer_type: 'adamw'
+    lr_scheduler: 'cosine'
+    lr_warmup_steps: 500
+    lr_num_cycles: 1
+
+    # 梯度相关
+    gradient_accumulation_steps: 1
+    max_grad_norm: 1.0
+
+    # 混合精度（"no" | "fp16" | "bf16"）
+    mixed_precision: 'fp16'
+
+    # LoRA 配置
+    rank: 32
+    lora_alpha: 64
+    lora_dropout: 0.1
+    # LoRA 目标层（可留空使用默认）
+    lora_layers: "attn.to_k, attn.to_q, attn.to_v, attn.to_out.0, attn.add_k_proj, attn.add_q_proj, attn.add_v_proj, attn.to_add_out, ff.net.0.proj, ff.net.2, ff_context.net.0.proj, ff_context.net.2"
+    train_text_encoder: false
+    gradient_checkpointing: false
+
+    # 日志
+    report_to: 'tensorboard'

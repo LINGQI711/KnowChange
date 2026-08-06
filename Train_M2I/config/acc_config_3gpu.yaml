@@ -1,0 +1,17 @@
+compute_environment: LOCAL_MACHINE
+debug: false
+distributed_type: MULTI_GPU
+downcast_bf16: 'no'
+enable_cpu_affinity: false
+gpu_ids: 3,4,5,7           # 映射后的逻辑 ID（对应 CUDA_VISIBLE_DEVICES 的前三个）
+machine_rank: 0
+main_training_function: main
+mixed_precision: 'no'    # 如果需要加速，建议改为 fp16 或 bf16
+num_machines: 1
+num_processes: 4        # 必须与你 launch 时的进程数一致
+rdzv_backend: static
+same_network: true
+tpu_env: []
+tpu_use_cluster: false
+tpu_use_sudo: false
+use_cpu: false
