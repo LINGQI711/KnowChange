@@ -200,4 +200,14 @@ Never commit private API keys to the repository.
 
 ## Citation
 
-Citation information will be added after the arXiv preprint is released.
+```bibtex
+@misc{qi2026realworldknowledgeguidedchangedata,
+  title={Real-World Knowledge-Guided Change Data Synthesis for Remote Sensing},
+  author={Yaoyi Qi and Xingxing Weng and Chao Pang and Yongkang Cui and Xiangyu Hao and Xiaokang Zhang and Guibo Zhu and Gui-Song Xia},
+  year={2026},
+  eprint={2608.24263},
+  archivePrefix={arXiv},
+  primaryClass={cs.AI},
+  url={https://arxiv.org/abs/2608.24263},
+}
+```
