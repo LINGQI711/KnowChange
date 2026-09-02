@@ -8,7 +8,8 @@
 <p align="center">
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.10.20-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python"></a>
   <a href="https://pytorch.org/"><img src="https://img.shields.io/badge/PyTorch-2.4.0-EE4C2C?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch"></a>
-  <a href="https://knowchange.vercel.app"><img src="https://img.shields.io/badge/Project-Website-0EA5E9?style=flat-square&logo=vercel&logoColor=white" alt="Project Website"></a>
+  <a href="https://knowchange.vercel.app/"><img src="https://img.shields.io/badge/Project-Website-0EA5E9?style=flat-square&logo=vercel&logoColor=white" alt="Project Website"></a>
+  <a href="https://arxiv.org/abs/2608.24263"><img src="https://img.shields.io/badge/Paper-arXiv%3A2608.24263-B31B1B?style=flat-square&logo=arxiv&logoColor=white" alt="arXiv Paper"></a>
   <a href="https://github.com/LINGQI711/KnowChange"><img src="https://img.shields.io/badge/Repository-KnowChange-181717?style=flat-square&logo=github&logoColor=white" alt="Repository"></a>
 </p>
 
