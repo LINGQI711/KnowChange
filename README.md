@@ -1,9 +1,11 @@
 <p align="center">
-  <h1 align="center">Real-World Knowledge-Guided Change Data Synthesis for Remote Sensing</h1>
+  <h1 align="center">[AAAI 2027] Real-World Knowledge-Guided Change Data Synthesis for Remote Sensing</h1>
   <p align="center">
     <strong>KnowChange</strong> &mdash; Official PyTorch implementation
   </p>
 </p>
+
+<p align="center">🎉 We’re excited to share that our KnowChange paper has been accepted to <strong>AAAI 2027</strong>!</p>
 
 <p align="center">
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.10.20-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python"></a>
