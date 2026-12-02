@@ -17,6 +17,24 @@
 
 ---
 
+## TODO
+
+**Up next**
+
+- [ ] Update external dataset, model, and project-page URLs to their final KnowChange locations
+
+<details>
+<summary><strong>Completed (4)</strong></summary>
+
+- [x] KnowChange inference with MIMO, Doubao, GLM, and Qwen backends
+- [x] Interactive web application
+- [x] Release mask-to-image training scripts
+- [x] Release layout-to-mask training scripts
+
+</details>
+
+---
+
 ## Overview
 
 **KnowChange** is a knowledge-guided framework for synthesizing remote-sensing change data. Given a pre-change image, its semantic mask, and desired change types, KnowChange uses pretrained vision-language models as knowledge sources to reason about plausible change locations and class transitions. Generalizable layout-to-mask and mask-to-image models then produce coherent post-change semantic masks and images.
@@ -188,16 +206,6 @@ Inference/vlm/vlm_test.py
 ```
 
 Never commit private API keys to the repository.
-
----
-
-## TODO
-
-- [x] KnowChange inference with MIMO, Doubao, GLM, and Qwen backends
-- [x] Interactive web application
-- [x] Release mask-to-image training scripts
-- [x] Release layout-to-mask training scripts
-- [ ] Update external dataset, model, and project-page URLs to their final KnowChange locations
 
 ---
 
