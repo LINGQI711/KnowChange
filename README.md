@@ -17,21 +17,28 @@
 
 ---
 
+## Project timeline
+
+| Date | Milestone |
+| --- | --- |
+| 2026-12-02 | 🎉 We [announced KnowChange’s acceptance to AAAI 2027](https://github.com/LINGQI711/KnowChange/commit/30db1c5652c8b3fffcef105dcede12ad09257fc1). |
+| 2026-09-02 | Added the arXiv link and citation to the [project website](https://knowchange.vercel.app/). |
+| 2026-08-25 | Submitted the first version of the [KnowChange preprint](https://arxiv.org/abs/2608.24263) to arXiv. |
+| 2026-08-23 | Updated the project website with new demo videos and revised author affiliations. |
+| 2026-08-06 | Published the [initial code snapshot](https://github.com/LINGQI711/KnowChange/commit/7b98c9548e23af7d60ab9e1ebdba4182d0581020), including training scripts, inference pipelines, and the interactive web app. |
+
 ## TODO
 
 **Up next**
 
 - [ ] Update external dataset, model, and project-page URLs to their final KnowChange locations
 
-<details>
-<summary><strong>Completed (4)</strong></summary>
+**Completed**
 
 - [x] KnowChange inference with MIMO, Doubao, GLM, and Qwen backends
 - [x] Interactive web application
 - [x] Release mask-to-image training scripts
 - [x] Release layout-to-mask training scripts
-
-</details>
 
 ---
 
