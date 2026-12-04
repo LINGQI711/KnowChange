@@ -15,10 +15,17 @@
   <a href="https://github.com/LINGQI711/KnowChange"><img src="https://img.shields.io/badge/Repository-KnowChange-181717?style=flat-square&logo=github&logoColor=white" alt="Repository"></a>
 </p>
 
+<p align="center">
+  <a href="https://huggingface.co/datasets/CAPTAIN-RSLM/Know-BCD-SEC-HR"><img src="https://img.shields.io/badge/Datasets-Know--BCD%20%2F%20SEC%20%2F%20HR-FFD21E?style=flat-square&logo=huggingface&logoColor=black" alt="Datasets"></a>
+  <a href="https://huggingface.co/CAPTAIN-RSLM/KnowChange-L2M"><img src="https://img.shields.io/badge/Weights-KnowChange--L2M-FFD21E?style=flat-square&logo=huggingface&logoColor=black" alt="L2M Weights"></a>
+  <a href="https://huggingface.co/CAPTAIN-RSLM/KnowChange-M2I"><img src="https://img.shields.io/badge/Weights-KnowChange--M2I-FFD21E?style=flat-square&logo=huggingface&logoColor=black" alt="M2I Weights"></a>
+</p>
+
 ---
 
 ## News
 
+- **2026.12.4** We released the [Know-BCD, Know-SEC, and Know-HR datasets](https://huggingface.co/datasets/CAPTAIN-RSLM/Know-BCD-SEC-HR) and pretrained weights for [KnowChange-L2M](https://huggingface.co/CAPTAIN-RSLM/KnowChange-L2M) and [KnowChange-M2I](https://huggingface.co/CAPTAIN-RSLM/KnowChange-M2I) on Hugging Face.
 - **2026.12.2** We’re excited to [announce](https://github.com/LINGQI711/KnowChange/commit/30db1c5652c8b3fffcef105dcede12ad09257fc1) that our KnowChange paper has been accepted to **AAAI 2027**! 🔥🔥🔥
 - **2026.9.2** We added the paper link and citation to the [project website](https://knowchange.vercel.app/).
 - **2026.8.25** We submitted the first version of our paper to [arXiv](https://arxiv.org/abs/2608.24263). 🔥
@@ -27,16 +34,15 @@
 
 ## TODO
 
-**Up next**
-
-- [ ] Update external dataset, model, and project-page URLs to their final KnowChange locations
-
-**Completed**
+**All planned release tasks completed.**
 
 - [x] KnowChange inference with MIMO, Doubao, GLM, and Qwen backends
 - [x] Interactive web application
 - [x] Release mask-to-image training scripts
 - [x] Release layout-to-mask training scripts
+- [x] Release Know-BCD, Know-SEC, and Know-HR datasets
+- [x] Release KnowChange-L2M and KnowChange-M2I pretrained weights
+- [x] Update dataset, model, and project-page links
 
 ---
 
@@ -90,14 +96,15 @@ python diffusers_patch/apply_patch.py
 
 | Resource | Description | Link |
 |---|---|---|
-| **Know-BCD** | 10K synthetic samples for building change detection | Release pending |
-| **Know-SEC** | 10K semantic change samples following SECOND categories | Release pending |
-| **Know-HR** | 10K high-resolution semantic change samples following HRSCD categories | Release pending |
-| **KnowChange pretrained models** | Knowledge-guided simulation and synthesis checkpoints | Release pending |
+| **Know-BCD** | 12,498 synthetic building-change pairs: 10,000 train / 2,498 test | [Hugging Face](https://huggingface.co/datasets/CAPTAIN-RSLM/Know-BCD-SEC-HR/tree/main/Know-BCD_parts) |
+| **Know-SEC** | 10,000 semantic-change pairs; original source label encoding | [Hugging Face](https://huggingface.co/datasets/CAPTAIN-RSLM/Know-BCD-SEC-HR/tree/main/Know-SEC_parts) |
+| **Know-HR** | 10,000 high-resolution semantic-change pairs; original source label encoding | [Hugging Face](https://huggingface.co/datasets/CAPTAIN-RSLM/Know-BCD-SEC-HR/tree/main/Know-HR_parts) |
+| **KnowChange-L2M** | FLUX layout-to-mask LoRA weights | [Hugging Face](https://huggingface.co/CAPTAIN-RSLM/KnowChange-L2M) |
+| **KnowChange-M2I** | Mask-to-image UNet and text-conditioned ControlNet weights | [Hugging Face](https://huggingface.co/CAPTAIN-RSLM/KnowChange-M2I) |
 | **FLUX.1-Fill-dev** | Base image synthesis model | [ModelScope](https://www.modelscope.cn/models/AI-ModelScope/FLUX.1-Fill-dev) |
 | **HySCDG** | Follow-up component | [Hugging Face Models](https://huggingface.co/Yanis236/HySCDG) |
 
-> Final KnowChange dataset and model URLs will be added.
+> Datasets are distributed as approximately 1 GiB archive parts with SHA-256 checksums and a restore script. See the [dataset card](https://huggingface.co/datasets/CAPTAIN-RSLM/Know-BCD-SEC-HR) for download and extraction instructions. Know-SEC and Know-HR retain FLAIR/OpenEarthMap source class IDs; use the corresponding processing scripts below when converting labels to SECOND/HRSCD categories.
 
 ---
 
