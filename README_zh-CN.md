@@ -53,7 +53,7 @@
 ## 实验结果与数据合成示例
 
 <p align="center">
-  <img src="fig/readme_figures/knowchange_results_and_examples.jpeg" alt="KnowChange 实验结果与数据合成示例" width="100%">
+  <img src="fig/readme_figures/knowchange_results_and_examples.png" alt="KnowChange 实验结果与数据合成示例" width="100%">
 </p>
 
 KnowChange 在多个基准数据集上显著提升变化检测模型的精度与泛化能力，并能面向不同变化检测需求合成数据。
