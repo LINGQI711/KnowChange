@@ -64,6 +64,12 @@ KnowChange 在多个基准数据集上显著提升变化检测模型的精度与
 
 KnowChange 从单时相遥感影像出发，合成展现城市长期演变的长时序影像。
 
+<p align="center">
+  <img src="fig/readme_figures/flood_simulation.webp" alt="六个时刻的模拟淹没范围及对应的遥感影像" width="100%">
+</p>
+
+洪水模拟（t = 0 至 t = 5）。
+
 ---
 
 ## 项目简介

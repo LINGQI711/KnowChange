@@ -64,6 +64,12 @@ KnowChange improves change-detection accuracy and generalization across multiple
 
 KnowChange synthesizes long-term urban evolution from a single input scene.
 
+<p align="center">
+  <img src="fig/readme_figures/flood_simulation.webp" alt="Simulated flood extent and corresponding remote-sensing images at six time steps" width="100%">
+</p>
+
+Flood simulation from t = 0 to t = 5.
+
 ---
 
 ## Overview
