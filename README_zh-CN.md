@@ -58,6 +58,12 @@
 
 KnowChange 在多个基准数据集上显著提升变化检测模型的精度与泛化能力，并能面向不同变化检测需求合成数据。
 
+<p align="center">
+  <img src="fig/readme_figures/long_term.png" alt="同一城市场景随时间变化的遥感影像合成序列" width="100%">
+</p>
+
+KnowChange 从单时相遥感影像出发，合成展现城市长期演变的长时序影像。
+
 ---
 
 ## 项目简介

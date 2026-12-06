@@ -58,6 +58,12 @@
 
 KnowChange improves change-detection accuracy and generalization across multiple benchmarks, while supporting data synthesis for different change-detection settings.
 
+<p align="center">
+  <img src="fig/readme_figures/long_term.png" alt="Synthesized sequence showing the same urban scene changing over time" width="100%">
+</p>
+
+KnowChange synthesizes long-term urban evolution from a single input scene.
+
 ---
 
 ## Overview
