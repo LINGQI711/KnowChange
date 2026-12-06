@@ -8,6 +8,10 @@
 <p align="center">🎉 We’re excited to share that our KnowChange paper has been accepted to <strong>AAAI 2027</strong>!</p>
 
 <p align="center">
+  <a href="./README.md">English</a> | <a href="./README_zh-CN.md">简体中文</a>
+</p>
+
+<p align="center">
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.10.20-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python"></a>
   <a href="https://pytorch.org/"><img src="https://img.shields.io/badge/PyTorch-2.4.0-EE4C2C?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch"></a>
   <a href="https://knowchange.vercel.app/"><img src="https://img.shields.io/badge/Project-Website-0EA5E9?style=flat-square&logo=vercel&logoColor=white" alt="Project Website"></a>
@@ -43,6 +47,16 @@
 - [x] Release Know-BCD, Know-SEC, and Know-HR datasets
 - [x] Release KnowChange-L2M and KnowChange-M2I pretrained weights
 - [x] Update dataset, model, and project-page links
+
+---
+
+## Results and Data Synthesis Examples
+
+<p align="center">
+  <img src="fig/readme_figures/knowchange_results_and_examples.jpeg" alt="KnowChange results and data synthesis examples" width="100%">
+</p>
+
+KnowChange improves change-detection accuracy and generalization across multiple benchmarks, while supporting data synthesis for different change-detection settings.
 
 ---
 
