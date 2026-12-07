@@ -53,7 +53,7 @@
 ## Results and Data Synthesis Examples
 
 <p align="center">
-  <img src="fig/readme_figures/knowchange_results_and_examples.png" alt="KnowChange results and data synthesis examples" width="100%">
+  <img src="fig/readme_figures/knowchange_results_aligned.webp" alt="KnowChange results and data synthesis examples" width="100%">
 </p>
 
 KnowChange improves change-detection accuracy and generalization across multiple benchmarks, while supporting data synthesis for different change-detection settings.
