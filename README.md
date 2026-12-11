@@ -29,7 +29,7 @@
 
 ## News
 
-- **2026.12.4** We released the [Know-BCD, Know-SEC, and Know-HR datasets](https://huggingface.co/datasets/CAPTAIN-RSLM/Know-BCD-SEC-HR) and pretrained weights for [KnowChange-L2M](https://huggingface.co/CAPTAIN-RSLM/KnowChange-L2M) and [KnowChange-M2I](https://huggingface.co/CAPTAIN-RSLM/KnowChange-M2I) on Hugging Face.
+- **2026.12.4** We released the [Know-BCD, Know-SEC, and Know-HR datasets](https://huggingface.co/datasets/CAPTAIN-RSLM/Know-BCD-SEC-HR) and pretrained weights for [KnowChange-L2M](https://huggingface.co/CAPTAIN-RSLM/KnowChange-L2M) and [KnowChange-M2I](https://huggingface.co/CAPTAIN-RSLM/KnowChange-M2I) on Hugging Face.🔥🔥🔥
 - **2026.12.2** We’re excited to [announce](https://github.com/LINGQI711/KnowChange/commit/30db1c5652c8b3fffcef105dcede12ad09257fc1) that our KnowChange paper has been accepted to **AAAI 2027**! 🔥🔥🔥
 - **2026.9.2** We added the paper link and citation to the [project website](https://knowchange.vercel.app/).
 - **2026.8.25** We submitted the first version of our paper to [arXiv](https://arxiv.org/abs/2608.24263). 🔥
